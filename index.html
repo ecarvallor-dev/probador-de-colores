@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Probador de colores</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172033;
+        background: #f5f7fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        place-items: center;
+      }
+
+      main {
+        width: min(100%, 440px);
+        padding: 40px 32px;
+        border: 1px solid #e3e8f0;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 16px 40px rgb(23 32 51 / 8%);
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.8rem, 6vw, 2.4rem);
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        color: #596579;
+        line-height: 1.6;
+      }
+
+      #color-text {
+        margin: 28px 0 8px;
+        color: #172033;
+        font-size: 1.5rem;
+        font-weight: 700;
+        transition: color 180ms ease;
+      }
+
+      #color-values {
+        min-height: 48px;
+        margin: 0 0 24px;
+        color: #596579;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        white-space: pre-line;
+      }
+
+      button {
+        min-height: 48px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 10px;
+        background: #2457d6;
+        color: #fff;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        transition: background 150ms ease, transform 150ms ease;
+      }
+
+      button:hover {
+        background: #1946b5;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      button:focus-visible {
+        outline: 3px solid #9bb6ff;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Probador de colores</h1>
+      <p>Presiona el botón para cambiar el color del texto y ver sus valores.</p>
+
+      <div id="color-text">¡Hola, color!</div>
+      <p id="color-values" aria-live="polite">El código HEX y RGB aparecerán aquí.</p>
+
+      <button id="change-color" type="button">Cambiar color</button>
+    </main>
+
+    <script>
+      const colors = ["#c0392b", "#1d4ed8", "#15803d", "#7e22ce", "#c2410c", "#0f766e"];
+      const text = document.querySelector("#color-text");
+      const values = document.querySelector("#color-values");
+      const button = document.querySelector("#change-color");
+      let previousColor = "";
+
+      button.addEventListener("click", () => {
+        const options = colors.filter((color) => color !== previousColor);
+        const color = options[Math.floor(Math.random() * options.length)];
+        const [red, green, blue] = color
+          .slice(1)
+          .match(/.{2}/g)
+          .map((channel) => Number.parseInt(channel, 16));
+
+        text.style.color = color;
+        values.textContent = `HEX: ${color.toUpperCase()}\nRGB: rgb(${red}, ${green}, ${blue})`;
+        previousColor = color;
+      });
+    </script>
+  </body>
+</html>
